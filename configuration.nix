@@ -31,11 +31,7 @@
     LC_TIME = "de_DE.UTF-8";
   };
 
-  # Display Manager (SDDM running on Wayland)
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
+  services.displayManager.sddm.enabled = false;
 
   # Hyprland
   programs.hyprland = {
@@ -45,7 +41,11 @@
   };
 
   # Force Electron/Chromium apps to run natively on Wayland
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  # Environment variables
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+    LIBGL_ALWAYS_SOFTWARE = "1"; # VirtualBox without 3D accel; remove on bare metal
+  };
 
   # Audio (PipeWire)
   security.rtkit.enable = true;
