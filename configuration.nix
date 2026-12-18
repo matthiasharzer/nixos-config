@@ -8,8 +8,8 @@
   nixpkgs.config.allowUnfree = true;
 
   boot.loader.grub.enable = true;
-	boot.loader.grub.device = "/dev/sda";
-	boot.loader.grub.useOSProber = true;
+  boot.loader.grub.device = "/dev/sda";
+  boot.loader.grub.useOSProber = true;
 
   # Networking
   networking.hostName = hostname;
@@ -19,17 +19,17 @@
   time.timeZone = "Europe/Berlin";
   i18n.defaultLocale = "en_US.UTF-8";
 
-	i18n.extraLocaleSettings = {
-		LC_ADDRESS = "de_DE.UTF-8";
-		LC_IDENTIFICATION = "de_DE.UTF-8";
-		LC_MEASUREMENT = "de_DE.UTF-8";
-		LC_MONETARY = "de_DE.UTF-8";
-		LC_NAME = "de_DE.UTF-8";
-		LC_NUMERIC = "de_DE.UTF-8";
-		LC_PAPER = "de_DE.UTF-8";
-		LC_TELEPHONE = "de_DE.UTF-8";
-		LC_TIME = "de_DE.UTF-8";
-	};
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "de_DE.UTF-8";
+    LC_IDENTIFICATION = "de_DE.UTF-8";
+    LC_MEASUREMENT = "de_DE.UTF-8";
+    LC_MONETARY = "de_DE.UTF-8";
+    LC_NAME = "de_DE.UTF-8";
+    LC_NUMERIC = "de_DE.UTF-8";
+    LC_PAPER = "de_DE.UTF-8";
+    LC_TELEPHONE = "de_DE.UTF-8";
+    LC_TIME = "de_DE.UTF-8";
+  };
 
   # Display Manager (SDDM running on Wayland)
   services.displayManager.sddm = {
@@ -60,7 +60,7 @@
   users.users.${username} = {
     isNormalUser = true;
     extraGroups = [ "networkmanager" "wheel" ];
-		packages = with pkgs; [];
+    packages = with pkgs; [];
   };
 
   # Minimal system packages
@@ -70,11 +70,11 @@
     wget
   ];
 
-	console.keymap = "de";
-	services.xserver.xkb = {
-		layout = "de";
-		variant = "";
-	}
+  console.keyMap = "de";
+  services.xserver.xkb = {
+    layout = "de";
+    variant = "";
+  };
 
   # Match the version from your initial install; do not change later
   system.stateVersion = "26.11";
